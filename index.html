@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ing. Software: Automatización de pruebas </title>
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+        }
+
+        .alerta-exito {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 10px;
+            margin-top: 20px;
+            display: none;
+            border: 1px solid #c3e6cb;
+        }
+
+        .input-error {
+            border: 2px solid red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Contáctanos - Ing. Software: Automatización de pruebas </h1>
+
+    <form id="miFormulario">
+        <div class="form-group">
+            <label for="nombre">Nombre:</label>
+            <input type="text" name="nombre" id="nombre" required>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" name="email" id="email" required>
+        </div>
+
+        <div class="form-group">
+            <label for="mensaje">Mensaje:</label>
+            <textarea id="mensaje" rows="4"></textarea>
+        </div>
+
+        <button type="submit" data-cy="boton-enviar">Enviar Mensaje</button>
+    </form>
+
+    <div class="alerta-exito">Gracias por contactarnos</div>
+
+    <script>
+        const form = document.getElementById('miFormulario');
+        const alerta = document.querySelector('.alerta-exito');
+        const emailInput = document.getElementById('email');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+
+            if (!emailInput.value.includes('@')) {
+                emailInput.classList.add('input-error');
+                alert('Email inválido');
+                return;
+            }
+
+            emailInput.classList.remove('input-error');
+            alerta.style.display = 'block';
+        });
+    </script>
+</body>
+
+</html>
